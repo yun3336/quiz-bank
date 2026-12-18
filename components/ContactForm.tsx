@@ -182,8 +182,7 @@ export function ContactForm({ endpoint }: ContactFormProps) {
 
       {status === "success" ? (
         <p className="rounded-xl bg-[color-mix(in_srgb,var(--qb-ok)_12%,var(--qb-sheet))] px-4 py-3 text-sm text-[var(--qb-ok)]" role="status">
-          已送出，多謝你的回報。若這是首次使用 FormSubmit
-          收件，收件信箱可能會先收到一封確認電郵，請點選確認後後續訊息才會送達。
+          已送出，多謝你的回報。
         </p>
       ) : null}
 

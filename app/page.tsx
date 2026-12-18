@@ -6,6 +6,14 @@ import { tryParseVendor } from "@/lib/vendor";
 
 export const dynamic = "force-dynamic";
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "題庫刷題",
+  url: SITE_HOME_URL,
+  description: "計算機、語言、數學、自然科學與職場證照刷題",
+};
+
 export default async function Page({
   searchParams,
 }: {
@@ -34,6 +42,10 @@ export default async function Page({
         A native <link> is hoisted into <head> and preserves the GSC inspection URL.
       */}
       <link rel="canonical" href={SITE_HOME_URL} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+      />
       <HomePage
         trivia={trivia}
         guess={guess !== null && fromId ? guess : null}
